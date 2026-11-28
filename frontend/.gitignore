@@ -43,3 +43,7 @@ next-env.d.ts
 .token-uji.txt
 public/uji/
 .uji-*.json
+# Artefak uji otorisasi (cookie sesi uji dari scripts/buat-cookie-uji.cjs).
+# Cookie ini SAH menurut NEXTAUTH_SECRET lokal — jangan pernah masuk repo.
+.ck-*.json
+.ck.txt
