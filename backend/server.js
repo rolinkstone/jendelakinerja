@@ -179,6 +179,10 @@ const PREFIKS_API = [
     '/api/sampel-pp', '/api/sampel-kp', '/api/sampel-ok',
     '/api/anggaran-realisasi', '/api/pendapatan',
     '/api/talawang',
+    // Scraping web (Setting -> Scraping Web). WAJIB terdaftar di sini: tanpa
+    // entri ini authMiddleware melewatinya (dianggap alamat tak dikenal),
+    // sehingga req.user tidak pernah terisi dan keycloakAuth membalas 401.
+    '/api/scraping',
 ];
 
 const alamatDikenal = (path) => PREFIKS_API.some((p) => path.startsWith(p));
@@ -407,6 +411,11 @@ app.use('/api/api-link', require('./routes/link-api'));
 // LAURA di halaman publik /jendela-kinerja. GET /aktif dibaca widget (publik),
 // POST/DELETE dipakai dashboard Beranda → Narasi Presentasi (wajib token).
 app.use('/api/narasi-presentasi', require('./routes/narasi-presentasi'));
+
+// Router SCRAPING WEB — menarik daftar dokumen dari halaman publik instansi
+// lain (Setting -> Scraping Web). Membaca boleh sesi apa pun; menambah halaman,
+// menarik data, dan menghapus WAJIB admin (dijaga hanyaAdmin di router).
+app.use('/api/scraping', require('./routes/scraping'));
 
 // Router publik — dashboard "Jendela Kinerja" di luar SSO (read-only).
 // Dipanggil frontend lewat proxy pages/api/publik/[...path].js.

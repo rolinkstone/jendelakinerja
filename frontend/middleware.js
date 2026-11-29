@@ -62,6 +62,10 @@ export default withAuth(
           // Dashboard realisasi keuangan PUBLIK: hanya angka agregat.
           // Rinciannya ada di /data-realisasi yang tetap wajib login.
           '/realisasi-anggaran',
+          // Dokumen PK & RAPK PUBLIK: hanya nama dokumen + tautan berkas resmi.
+          // Datanya dari /api/publik/kinerja/dokumen-pk-rapk (sudah disaring ke
+          // dua kategori itu di backend). Tidak ada data internal di sini.
+          '/dokumen-pk-rapk',
           // Alamat lama (dialihkan 308 di next.config.mjs) tetap diloloskan
           // supaya redirect-nya dieksekusi Next, bukan ditahan middleware.
           '/jendela-kinerja',
@@ -75,9 +79,9 @@ export default withAuth(
           // ada DI DALAM proxy (utils/authCookies \u2192 ambilToken).
           '/api/narasi',
           // ATURAN UMUM: semua route WAJIB login, KECUALI data dashboard publik.
-          // Halaman "segera hadir" (Prestasi Unit Kerja, Dokumen PK-RAPK, Sumber
-          // Daya) sudah TIDAK diloloskan di sini - dulu terbuka karena modulnya
-          // belum selesai, sekarang harus login seperti modul lain.
+          // Halaman "segera hadir" (Prestasi Unit Kerja, Sumber Daya) sudah
+          // TIDAK diloloskan di sini - dulu terbuka karena modulnya belum
+          // selesai, sekarang harus login seperti modul lain.
           // '/data-realisasi' juga tidak ada di sini: pagu/realisasi internal.
           //
           // Yang tetap publik hanya data untuk /dashboard:

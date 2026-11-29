@@ -681,6 +681,112 @@ router.get('/kinerja/sampel', async (req, res) => {
 });
 
 // ---------------------------------------------------------------------------
+// GET /api/publik/kinerja/dokumen-pk-rapk — dokumen PK & RAPK (PUBLIK)
+// ---------------------------------------------------------------------------
+// Halaman publik /dokumen-pk-rapk hanya menampilkan DUA kategori: PK
+// (Perjanjian Kinerja) dan RAPK (Rencana Aksi Perjanjian Kinerja). Dokumennya
+// berasal dari modul Scraping Web (tabel scraping_dokumen).
+//
+// Hanya tautan + nama dokumen yang dikirim; berkasnya tetap di domain sumber.
+// Penyaringan PK/RAPK dikerjakan di SQL (`kategori LIKE 'PK (%'` dsb.) supaya
+// halaman publik tidak pernah menerima kategori lain, sekalipun nanti ada
+// sumber baru yang memuat IKU/Renstra/RKT/POA.
+router.get('/kinerja/dokumen-pk-rapk', async (req, res) => {
+  const tahun = String(req.query.tahun ?? '').trim();
+  const pakaiTahun = /^\d{4}$/.test(tahun);
+
+  try {
+    // Awalan kategori yang dianggap PK / RAPK. Ditulis sebagai daftar supaya
+    // mudah ditambah bila format judul bagian di sumber berubah.
+    const AWALAN = ['PK (%', 'RAPK (%'];
+
+    // ---- Daftar dokumen (hanya PK & RAPK) ----
+    const COCOK = `(d.kategori LIKE ? OR d.kategori LIKE ? OR d.kategori IN ('PK','RAPK'))`;
+    const syarat = [COCOK];
+    const param = [...AWALAN];
+    if (pakaiTahun) {
+      syarat.push('d.tahun_mulai = ?');
+      param.push(Number(tahun));
+    }
+
+    const [dokumen] = await db.query(
+      `SELECT d.id, d.kategori, d.tahun_teks, d.tahun_mulai,
+              d.nama_dokumen, d.url_berkas, d.nama_berkas,
+              s.nama AS sumber_nama
+         FROM scraping_dokumen d
+         JOIN scraping_sumber s ON s.id = d.sumber_id
+        WHERE ${syarat.join(' AND ')}
+        ORDER BY d.tahun_mulai DESC, d.kategori ASC, d.nama_dokumen ASC`,
+      param
+    );
+
+    // ---- Pilihan tahun (hanya dari PK & RAPK) ----
+    const [tahunRows] = await db.query(
+      `SELECT DISTINCT tahun_mulai AS tahun
+         FROM scraping_dokumen
+        WHERE tahun_mulai IS NOT NULL
+          AND (kategori LIKE ? OR kategori LIKE ? OR kategori IN ('PK','RAPK'))
+        ORDER BY tahun DESC`,
+      AWALAN
+    );
+
+    // ---- Ringkasan per kategori ----
+    const [rekap] = await db.query(
+      `SELECT kategori, COUNT(*) AS jumlah
+         FROM scraping_dokumen
+        WHERE kategori LIKE ? OR kategori LIKE ? OR kategori IN ('PK','RAPK')
+        GROUP BY kategori ORDER BY kategori ASC`,
+      AWALAN
+    );
+
+    // ---- Kapan terakhir ditarik (untuk keterangan "dimutakhirkan") ----
+    const [meta] = await db.query(
+      `SELECT MAX(diambil_pada) AS terakhir
+         FROM scraping_dokumen
+        WHERE kategori LIKE ? OR kategori LIKE ? OR kategori IN ('PK','RAPK')`,
+      AWALAN
+    );
+
+    const hitung = (awalan) =>
+      rekap
+        .filter((r) => String(r.kategori).startsWith(awalan))
+        .reduce((n, r) => n + Number(r.jumlah || 0), 0);
+
+    return res.json({
+      success: true,
+      data: {
+        dokumen: dokumen.map((d) => ({
+          id: d.id,
+          kategori: d.kategori,
+          kategori_singkat: String(d.kategori).startsWith('RAPK') ? 'RAPK' : 'PK',
+          tahun: d.tahun_teks || (d.tahun_mulai ? String(d.tahun_mulai) : '—'),
+          tahun_mulai: d.tahun_mulai,
+          nama: d.nama_dokumen,
+          url: d.url_berkas,
+          nama_berkas: d.nama_berkas,
+          sumber: d.sumber_nama,
+        })),
+        tahun: tahunRows.map((t) => Number(t.tahun)),
+        jumlah: { pk: hitung('PK'), rapk: hitung('RAPK'), total: dokumen.length },
+        diperbarui: meta[0]?.terakhir || null,
+      },
+    });
+  } catch (e) {
+    // Tabel scraping bisa belum ada di server yang skemanya belum diperbarui.
+    // Halaman publik TIDAK boleh 500 hanya karena itu - balas daftar kosong.
+    if (/doesn't exist|Unknown table/i.test(e.message)) {
+      console.warn('[publik] tabel scraping belum ada:', e.message);
+      return res.json({
+        success: true,
+        data: { dokumen: [], tahun: [], jumlah: { pk: 0, rapk: 0, total: 0 }, diperbarui: null },
+      });
+    }
+    console.error('Dokumen PK/RAPK publik gagal:', e);
+    return res.status(500).json({ success: false, message: e.message });
+  }
+});
+
+// ---------------------------------------------------------------------------
 // GET /api/publik/kinerja/api-modul — katalog link API untuk integrasi LAURA AI
 // ---------------------------------------------------------------------------
 // Keluaran: daftar modul + `url_lengkap` yang bisa disalin lalu ditempel ke

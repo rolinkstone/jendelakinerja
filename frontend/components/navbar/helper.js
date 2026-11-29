@@ -35,10 +35,12 @@ export const MENU_PUBLIK = [
   // bernama /data-realisasi dan bersifat internal (wajib login). Menu untuk
   // pengguna ber-sesi ada di sidebar dashboard (components/DashboardLayout.js).
   {
+    // Daftar PK & RAPK hasil tarikan modul Setting -> Scraping Web.
+    // Hanya dua kategori itu yang ditampilkan (disaring di backend).
     label: 'Dokumen PK dan RAPK',
     href: '/dokumen-pk-rapk',
     icon: 'FaFileSignature',
-    siap: false,
+    siap: true,
   },
   {
     label: 'Sumber Daya',

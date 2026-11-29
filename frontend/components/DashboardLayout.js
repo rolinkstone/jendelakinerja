@@ -55,6 +55,7 @@ import {
   FaWallet,
   FaMoneyBillWave,
   FaPiggyBank,
+  FaGlobe,
 } from 'react-icons/fa';
 import Brand, { BRAND, BrandMark } from './Brand';
 
@@ -144,6 +145,10 @@ const NAV_GROUPS = [
       // Dinas). Cakupannya DIBATASI pada akun 524xxx (belanja perjalanan dinas) dan
       // ditegakkan di backend, bukan sekadar pengaturan di halaman ini.
       { label: 'Talawang', href: '/setting/talawang', icon: FaKey },
+      // Menarik daftar dokumen perencanaan kinerja dari halaman publik instansi
+      // lain (mis. palangkaraya.pom.go.id). Hanya daftar + tautan yang disimpan;
+      // berkasnya tetap di domain sumber.
+      { label: 'Scraping Web', href: '/setting/scraping', icon: FaGlobe },
     ],
   },
 ];
