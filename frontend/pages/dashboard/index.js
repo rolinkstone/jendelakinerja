@@ -25,7 +25,7 @@ export default function DashboardPublik() {
   return (
     <>
       <Head>
-        <title>{`${BRAND.name} — Pengawasan Sarana Produksi & Distribusi | Balai Besar POM di Palangka Raya`}</title>
+        <title>{`${BRAND.name}`}</title>
         <meta name="description" content={SUBJUDUL} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
