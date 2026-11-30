@@ -1,6 +1,6 @@
 // components/jendela-kinerja/TabelKepatuhan.js
 /**
- * TABEL KEPATUHAN MUTU \u2014 komponen bersama
+ * TABEL KEPATUHAN MUTU — komponen bersama
  * --------------------------------------
  * Dipakai dua tempat di Jendela Kinerja:
  *   1. "Jumlah Sampel Diuji per Tahun"  (SampelLab.js)
@@ -14,7 +14,7 @@
  * - Kolom angka selalu rata kanan + `tnum` supaya digit sejajar vertikal.
  * - Kolom "Kepatuhan" memakai lebar persen tetap (52px) + batang, jadi angkanya
  *   tidak melompat saat nilainya berubah dari 9,9% ke 100%.
- * - Baris jumlah hanya muncul kalau baris data lebih dari satu \u2014 kalau cuma
+ * - Baris jumlah hanya muncul kalau baris data lebih dari satu — kalau cuma
  *   satu baris, baris jumlah hanya mengulang angka yang sama.
  */
 import { angka, formatAngka } from './helper';
@@ -75,7 +75,7 @@ export default function TabelKepatuhan({
   if (baris.length === 0) {
     return (
       <p className="px-4 py-8 text-center text-[13px] text-slate-400 dark:text-slate-500">
-        {memuat ? 'Memuat data\u2026' : pesanKosong}
+        {memuat ? 'Memuat data…' : pesanKosong}
       </p>
     );
   }
@@ -109,7 +109,7 @@ export default function TabelKepatuhan({
             <li key={String(b[kolomNama])} className="px-4 py-3">
               <div className="flex items-baseline justify-between gap-3">
                 <p className="break-words text-[13px] font-bold leading-snug text-slate-800 dark:text-white">
-                  {b[kolomNama] || '\u2014'}
+                  {b[kolomNama] || '—'}
                 </p>
                 <span className="tnum shrink-0 text-[13px] font-bold text-slate-700 dark:text-slate-200">
                   {persen}%
@@ -143,7 +143,7 @@ export default function TabelKepatuhan({
                     Tidak memenuhi
                   </dt>
                   <dd className="tnum text-[13px] font-semibold text-rose-600 dark:text-rose-400">
-                    {tidakMemenuhi > 0 ? formatAngka(tidakMemenuhi) : '\u2014'}
+                    {tidakMemenuhi > 0 ? formatAngka(tidakMemenuhi) : '—'}
                   </dd>
                 </div>
               </dl>
@@ -204,7 +204,7 @@ export default function TabelKepatuhan({
               >
                 <td className="px-4 py-2.5">
                   <p className="break-words text-[12.5px] font-semibold leading-snug text-slate-700 dark:text-slate-200">
-                    {b[kolomNama] || '\u2014'}
+                    {b[kolomNama] || '—'}
                   </p>
                   {sub && sub(b) ? (
                     <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-500">{sub(b)}</p>
@@ -217,7 +217,7 @@ export default function TabelKepatuhan({
                   {formatAngka(memenuhi)}
                 </td>
                 <td className="tnum px-4 py-2.5 text-right text-[12.5px] font-semibold text-rose-600 dark:text-rose-400">
-                  {tidakMemenuhi > 0 ? formatAngka(tidakMemenuhi) : '\u2014'}
+                  {tidakMemenuhi > 0 ? formatAngka(tidakMemenuhi) : '—'}
                 </td>
                 <KolomKepatuhan
                   memenuhi={memenuhi}
@@ -241,7 +241,7 @@ export default function TabelKepatuhan({
                 {formatAngka(jumlah.memenuhi)}
               </td>
               <td className="tnum px-4 py-2.5 text-right text-[12.5px] font-bold text-rose-600 dark:text-rose-400">
-                {jumlah.tidak > 0 ? formatAngka(jumlah.tidak) : '\u2014'}
+                {jumlah.tidak > 0 ? formatAngka(jumlah.tidak) : '—'}
               </td>
               <KolomKepatuhan memenuhi={jumlah.memenuhi} sampel={jumlah.sampel} tidakMemenuhi={jumlah.tidak} />
             </tr>

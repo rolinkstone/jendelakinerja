@@ -1,6 +1,6 @@
 // pages/distribusi/ifk/index.js
 /**
- * HALAMAN: DISTRIBUSI \u2014 IFK
+ * HALAMAN: DISTRIBUSI — IFK
  * ---------------------------------------------------------------
  * IFK = Instalasi Farmasi Pemerintah KOTA/KABUPATEN.
  * Berkasnya identik dengan PBF/IFP (44 kolom, ada rincian fokus pemeriksaan),
@@ -22,7 +22,7 @@ export default function DistribusiIfkPage() {
         <title>{`Distribusi IFK | ${BRAND.name}`}</title>
       </Head>
 
-      <DashboardLayout pageTitle="Distribusi \u2014 IFK">
+      <DashboardLayout pageTitle="Distribusi — IFK">
         <DistribusiIfkContainer />
       </DashboardLayout>
     </>

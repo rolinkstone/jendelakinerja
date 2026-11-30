@@ -1,6 +1,6 @@
 // pages/api/auth/keycloak-logout.js
 /**
- * LOGOUT SSO KEYCLOAK \u2014 dijalankan di sisi SERVER
+ * LOGOUT SSO KEYCLOAK — dijalankan di sisi SERVER
  * -----------------------------------------------
  * Dipanggil browser dengan navigasi biasa:
  *     window.location.href = '/api/auth/keycloak-logout';
@@ -19,7 +19,7 @@
  *   dari token itu juga masuk riwayat browser. Dengan route ini, token hanya
  *   berada di cookie JWE httpOnly dan di sisi server.
  *
- * Route ini publik (cookie sesi belum tentu ada) \u2014 middleware.js memang
+ * Route ini publik (cookie sesi belum tentu ada) — middleware.js memang
  * mengecualikan seluruh path /api/auth.
  */
 import { ambilToken, AWALAN_COOKIE, PAKAI_COOKIE_AMAN } from '../../../utils/authCookies';
@@ -70,7 +70,7 @@ function clearAuthCookies(req, res, useSecureCookies) {
 
 /**
  * Kirim 302 TANPA body.
- * `res.redirect()` bawaan Next.js menulis body HTML berisi URL tujuan \u2014 artinya
+ * `res.redirect()` bawaan Next.js menulis body HTML berisi URL tujuan — artinya
  * id_token_hint bisa ikut terbaca lewat fetch/XHR. Dengan status + Location saja,
  * token hanya ada di header Location (dipakai browser untuk navigasi biasa).
  */
@@ -97,7 +97,7 @@ export default async function handler(req, res) {
   try {
     token = await ambilToken(req);
   } catch (error) {
-    console.error('\u274c [keycloak-logout] Gagal membaca sesi:', error.message);
+    console.error('❌ [keycloak-logout] Gagal membaca sesi:', error.message);
   }
 
   // 2. Bersihkan sesi lokal apa pun kondisinya (termasuk cookie sesi terpecah).

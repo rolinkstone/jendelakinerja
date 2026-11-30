@@ -1,6 +1,6 @@
 // pages/dashboard/index.js
 /**
- * HALAMAN PUBLIK \u2014 DASHBOARD JENDELA KINERJA (di luar dashboard ber-SSO)
+ * HALAMAN PUBLIK — DASHBOARD JENDELA KINERJA (di luar dashboard ber-SSO)
  * ------------------------------------------------------
  * Halaman tipis: <Head> + container. Struktur mengikuti konvensi modul:
  *   pages/dashboard/index.js              -> halaman tipis (file ini)
@@ -25,7 +25,7 @@ export default function DashboardPublik() {
   return (
     <>
       <Head>
-        <title>{`${BRAND.name} \u2014 Pengawasan Sarana Produksi & Distribusi | Balai Besar POM di Palangka Raya`}</title>
+        <title>{`${BRAND.name} — Pengawasan Sarana Produksi & Distribusi | Balai Besar POM di Palangka Raya`}</title>
         <meta name="description" content={SUBJUDUL} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

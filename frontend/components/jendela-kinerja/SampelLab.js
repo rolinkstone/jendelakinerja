@@ -6,12 +6,12 @@
  *   1. Empat angka pokok (sampel diuji, memenuhi, tidak memenuhi, wilayah)
  *   2. Tabel "Jumlah Sampel Diuji per Tahun"
  *
- * Tabel per kelompok komoditas TIDAK di sini \u2014 ia komponen sendiri
+ * Tabel per kelompok komoditas TIDAK di sini — ia komponen sendiri
  * (KepatuhanKomoditas.js) dan ditaruh setelah bagian ini di halaman induk.
  * Bentuk sediaan tidak ditampilkan (permintaan pemilik aplikasi).
  *
  * Data dari GET /api/publik/kinerja/sampel (backend/routes/publik.js), yang
- * membaca tabel `sampel_ot_laporan` \u2014 bukan view `v_kinerja_sarana`, karena di
+ * membaca tabel `sampel_ot_laporan` — bukan view `v_kinerja_sarana`, karena di
  * view itu satu sampel hanya jadi satu baris sarana tanpa nama produk, kode
  * sampel, atau sediaan.
  *
@@ -20,7 +20,7 @@
  * setelah pengguna mengklik satu kabupaten di panel Peringkat, bagian ini
  * harus menampilkan angka wilayah itu. Sebelumnya filter wilayah tidak
  * diteruskan sehingga panel menampilkan angka SELURUH wilayah (2026: 1.311)
- * sementara tabel per kab/kota menampilkan 1.096 untuk Kota Palangka Raya \u2014
+ * sementara tabel per kab/kota menampilkan 1.096 untuk Kota Palangka Raya —
  * dua angka berbeda untuk wilayah yang sama, dan pembaca mengira salah satu
  * di antaranya keliru.
  * Filter JENIS SARANA memang tidak dipakai: berkas sampel tidak menggreding sarana.
@@ -47,7 +47,7 @@ export default function SampelLab({ data, memuat, tahun, kab }) {
     {
       label: 'Sampel Diuji',
       nilai: formatAngka(jumlahSampel),
-      catatan: `${formatAngka(total.produk)} produk \xb7 ${formatAngka(total.produsen)} produsen`,
+      catatan: `${formatAngka(total.produk)} produk · ${formatAngka(total.produsen)} produsen`,
       ikon: FaVial,
       warna: 'text-accent-600 dark:text-accent-400',
     },
@@ -92,7 +92,7 @@ export default function SampelLab({ data, memuat, tahun, kab }) {
             {/* Wilayah + tahun ditulis eksplisit supaya angka pada kartu tidak
                 ambigu: 1.311 (seluruh wilayah) vs 1.096 (satu kabupaten). */}
             {kab || 'Semua wilayah'}
-            {' \xb7 '}
+            {' · '}
             {data?.lintas_tahun || !tahun ? 'seluruh tahun tersedia' : `tahun ${tahun}`}
           </span>
         </div>
@@ -119,7 +119,7 @@ export default function SampelLab({ data, memuat, tahun, kab }) {
                   <Ikon className={`mt-[1px] h-3 w-3 shrink-0 ${k.warna}`} />
                   <span className="min-w-0">{k.label}</span>
                 </p>
-                <p className={`stat-value mt-1.5 text-xl sm:text-2xl ${k.warna}`}>{memuat ? '\u2026' : k.nilai}</p>
+                <p className={`stat-value mt-1.5 text-xl sm:text-2xl ${k.warna}`}>{memuat ? '…' : k.nilai}</p>
                 <p className="mt-1 text-[10.5px] leading-snug text-slate-400 dark:text-slate-500 sm:text-[11px]">{k.catatan}</p>
               </div>
             );
@@ -137,7 +137,7 @@ export default function SampelLab({ data, memuat, tahun, kab }) {
             </h3>
           </div>
           <span className="badge-primary">
-            {perTahun.length} tahun \xb7 {formatAngka(jumlahSampel)} sampel
+            {perTahun.length} tahun · {formatAngka(jumlahSampel)} sampel
           </span>
         </div>
 
@@ -148,7 +148,7 @@ export default function SampelLab({ data, memuat, tahun, kab }) {
           memuat={memuat}
           pesanKosong="Belum ada data sampel laboratorium."
           sub={(b) =>
-            `${formatAngka(angka(b.produk))} produk \xb7 ${formatAngka(angka(b.produsen))} produsen`
+            `${formatAngka(angka(b.produk))} produk · ${formatAngka(angka(b.produsen))} produsen`
           }
         />
       </div>

@@ -1,6 +1,6 @@
 // pages/index.js
 /**
- * GERBANG APLIKASI \u2014 "/"
+ * GERBANG APLIKASI — "/"
  * ----------------------
  * Membuka `localhost:3007` langsung dialihkan ke halaman /dashboard (publik,
  * tanpa login), bukan form login. Form login hanya muncul bila
@@ -15,7 +15,7 @@
  * Alamat lama `/jendela-kinerja` dialihkan permanen ke `/dashboard` di next.config.mjs.
  */
 export default function Root() {
-  // Tidak pernah dirender \u2014 permintaan selalu dialihkan di server.
+  // Tidak pernah dirender — permintaan selalu dialihkan di server.
   return null;
 }
 

@@ -40,6 +40,14 @@ import {
 import Navbar from '../navbar/Navbar';
 import { BULAN_PENDEK, formatAngka, formatPersen, formatRingkas, formatTanggal } from './helper';
 
+/**
+ * Kode unit kerja yang tidak ditampilkan di halaman publik.
+ * 6384 dan 3165 adalah unit pelaksana internal; angka gabungannya sudah
+ * terwakili kartu total dan panel per jenis MAK. Menyembunyikan di sini (bukan
+ * menghapus dari backend) menjaga API tetap utuh untuk pemakaian lain.
+ */
+const UNIT_DISEMBUNYIKAN = ['6384', '3165'];
+
 /** Nilai kosong supaya render pertama tidak perlu null-check panjang. */
 const KOSONG = {
   tahun: null,
@@ -676,8 +684,12 @@ export default function RealisasiAnggaranContainer() {
             </section>
 
             {/* ================= Per unit kerja ================= */}
+            {/* Unit 6384 & 3165 TIDAK ditampilkan: keduanya unit pelaksana internal
+                dan angka gabungannya sudah terwakili kartu total + panel per jenis
+                MAK di atas. Daftar sengaja disaring dari data, bukan dari render,
+                supaya bila nanti muncul unit lain ia tetap tampil. */}
             <section className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {data.per_unit.map((u) => (
+              {data.per_unit.filter((u) => !UNIT_DISEMBUNYIKAN.includes(String(u.unit_kerja))).map((u) => (
                 <div
                   key={u.unit_kerja}
                   className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-black/[0.03] dark:bg-white/[0.03] dark:ring-white/10"

@@ -1,6 +1,6 @@
 // pages/api/link-api/[[...path]].js
 /**
- * PROXY BACKEND \u2014 /api/link-api/*
+ * PROXY BACKEND — /api/link-api/*
  * -------------------------------
  * Semua permintaan fitur "Link API" (pilih field -> terbitkan link -> ubah
  * visibilitas -> hapus) lewat sini:

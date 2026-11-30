@@ -1,6 +1,6 @@
 // components/navbar/Navbar.js
 /**
- * NAVBAR PUBLIK \u2014 "Jendela Kinerja"
+ * NAVBAR PUBLIK — "Jendela Kinerja"
  * --------------------------------
  * Dipakai SEMUA halaman publik (di luar dashboard ber-SSO): Jendela Kinerja,
  * Prestasi Unit Kerja, Anggaran dan Realisasi, Dokumen PK dan RAPK, Sumber Daya.

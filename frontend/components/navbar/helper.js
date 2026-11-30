@@ -1,6 +1,6 @@
 // components/navbar/helper.js
 /**
- * HELPER NAVBAR PUBLIK \u2014 "Jendela Kinerja"
+ * HELPER NAVBAR PUBLIK — "Jendela Kinerja"
  * ----------------------------------------
  * Satu sumber kebenaran untuk daftar menu di navbar publik. Konstanta saja,
  * tanpa state/API (konvensi `components/<kelompok>/<modul>/helper.js`).
@@ -34,20 +34,10 @@ export const MENU_PUBLIK = [
   // Entri 'Anggaran dan Realisasi' DIHAPUS dari navbar publik: modulnya kini
   // bernama /data-realisasi dan bersifat internal (wajib login). Menu untuk
   // pengguna ber-sesi ada di sidebar dashboard (components/DashboardLayout.js).
-  {
-    // Daftar PK & RAPK hasil tarikan modul Setting -> Scraping Web.
-    // Hanya dua kategori itu yang ditampilkan (disaring di backend).
-    label: 'Dokumen PK dan RAPK',
-    href: '/dokumen-pk-rapk',
-    icon: 'FaFileSignature',
-    siap: true,
-  },
-  {
-    label: 'Sumber Daya',
-    href: '/sumber-daya',
-    icon: 'FaUsers',
-    siap: false,
-  },
+  // Menu 'Dokumen PK dan RAPK' dan 'Sumber Daya' DIHAPUS dari navbar publik
+  // (permintaan pemilik aplikasi). Halaman /dokumen-pk-rapk tetap ada dan bisa
+  // dibuka lewat alamat langsung, jadi tautan lama tidak mati - hanya tidak ada
+  // lagi entri menunya.
 ];
 
 /** True bila `pathname` masih bagian dari menu ini (termasuk sub-halaman). */
@@ -58,7 +48,7 @@ export function menuAktif(href, pathname) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Menu yang belum selesai \u2014 dipakai halaman "segera hadir". */
+/** Menu yang belum selesai — dipakai halaman "segera hadir". */
 export function cariMenu(href) {
   return MENU_PUBLIK.find((m) => m.href === href) || null;
 }
